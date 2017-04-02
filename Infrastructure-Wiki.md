@@ -1,6 +1,7 @@
 1. [Create Groups and Users](Create-Users)
 2. [Create Resources]()
-    * EC2 Server -- I think this means create an AMI image so we have a repeatable bottom line
+    * EC2 Server -- I think this means create an AMI image so we have a repeatable deploy.
+    http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html
     * RDS Postgres Server
 3. [Give Access to Resources]()
 4. [Deploy a Static Web Site]()
