@@ -10,10 +10,12 @@
     For a static web site, this is fairly simple
     * The CodeDeploy config allows setting the destination, which is enough to distinguish sites
     * Make sure to take advantage of the permissions section of the CodeDeploy config
+    * Point DNS at the site
 5. [Deploy a Rails Application]()
     * Do we need `rbenv` or `rvm`? Probably, since we don't want to couple the apps.
     Ironic that I avoided it for development, but still have to use it in production.
     * A few years ago I read that the Rails folks preferred `rbenv`. Thoughtbot has [a good description of their workflow](https://robots.thoughtbot.com/using-rbenv-to-manage-rubies-and-gems)
+    * Point ActiveRecord at the database server
     * Install needs to handle gems, update seed data???, migrations, etc.
     * In the real world, there are probably multiple steps for deploys that require data changes or migrations. How do we automate the detection of this and prevent deploys without their associated changes?
 6. [Deploy Another Rails Application]()
