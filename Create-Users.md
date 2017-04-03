@@ -5,14 +5,16 @@ However, you also always need two people who can do everything.
 
 To start with, we'll have the following:
 
-* Maybe create a whole new root user?
 * admin group, which can do everything, including create and delete new users
 * two users, "larry" and "phil", who are in the admin group
+* create a deploy group to deploy
 
 Docs are here: https://aws.amazon.com/documentation/iam/
 
 ## Install Amazon CLI
 http://docs.aws.amazon.com/cli/latest/userguide/installing.html
+
+## Create Root User aka Sign Up for AWS as WEIT
 
 ## Create Admin Group
 1. Create group
@@ -27,6 +29,10 @@ http://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-gro
 3. Allow user to manage their own security (step 6)
 
 http://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#id_users_create_cliwpsapi
+
+## Create Deploy Group
+1. Create group
+2. Add policy to group -- what is this going to be?
 
 ## Accessing Console
 User users an particular URL to log in.
