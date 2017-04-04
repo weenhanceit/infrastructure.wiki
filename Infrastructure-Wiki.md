@@ -10,7 +10,7 @@
     For a static web site, this is fairly simple
     * The CodeDeploy config allows setting the destination, which is enough to distinguish sites
     * Make sure to take advantage of the permissions section of the CodeDeploy config
-    * Point DNS at the site
+5. Point DNS at the site
 5. [Deploy a Rails Application]()
     * Do we need `rbenv` or `rvm`? Probably, since we don't want to couple the apps.
     Ironic that I avoided it for development, but still have to use it in production.
