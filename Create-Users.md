@@ -38,3 +38,12 @@ http://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html#id_users_cr
 User users an particular URL to log in.
 Log in is via two-factor authentication.
 
+# As Built
+Pretty much just followed the prompts.
+Sending the e-mail message to Phil was weird.
+It looked like the text wasn't in the message in Thunderbird,
+but it was.
+Time waster.
+
+Still need to force MFA. 
+Docs said it was going to be there, but I didn't see it.
