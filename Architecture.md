@@ -26,6 +26,7 @@ etc
 * Nginx is configured to be a reverse proxy to Puma.
 This means the "server block" config file is a bit different
 * Nginx and some of the Puma config is well-described here: https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04
+* We likely need a `systemd` file for each Rails app. The question might be, though, how does CodeDeploy know how to start and stop an app?
 
 # RDS Postgres Instance
 TBD.
