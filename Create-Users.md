@@ -6,7 +6,7 @@ However, you also always need two people who can do everything.
 To start with, we'll have the following:
 
 * admin group, which can do everything, including create and delete new users
-* two users, "larry" and "phil", who are in the admin group
+* two users, "larry.reid" and "phil.carrillo", who are in the admin group
 * create a deploy group to deploy
 
 Docs are here: https://aws.amazon.com/documentation/iam/
