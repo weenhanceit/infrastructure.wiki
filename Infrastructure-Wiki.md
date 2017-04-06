@@ -6,7 +6,7 @@
 3. Give Access to Resources -- this is a no-op.
 3. Set-Up Downtime/Error/404 Pages -- skipping for now.
 4. [First-time Set-Up of New Site on Server]()
-4. [Deploy a Static Web Site]()
+4. [Deploy a Static Web Site](Deploy-a-Static-Web-Site)
     * [AWS CodeDeploy](http://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html) seems to do what we need.
     * A deploy needs a `.tar.gz` file, so one needs to add a final build step somewhere in pipeline.
     For a static web site, this is fairly simple
