@@ -14,7 +14,7 @@
     * Make sure to take advantage of the permissions section of the CodeDeploy config
 5. Edit DNS to point to the site
 5. First-time Set-Up for New Site on Server (may be the same steps as above or maybe not)
-5. [Deploy a Rails Application]()
+5. [Deploy a Rails Application](Deploy-a-Rails-Application)
     * Do we need `rbenv` or `rvm`? Probably, since we don't want to couple the apps.
     Ironic that I avoided it for development, but still have to use it in production.
     * A few years ago I read that the Rails folks preferred `rbenv`. Thoughtbot has [a good description of their workflow](https://robots.thoughtbot.com/using-rbenv-to-manage-rubies-and-gems)
