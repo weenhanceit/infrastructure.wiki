@@ -9,7 +9,7 @@
 ## Server Block
 A server block consists of:
     * An Nginx config file
-    * A directory the holds all the files for the site or application.
+    * A directory that holds all the files for the site or application.
 The site or application can have subdirectories within the top-level directory
 
 ## Rails Application
@@ -17,16 +17,34 @@ The site or application can have subdirectories within the top-level directory
 
 * The Rails application uses `rbenv` to maintain its own environment within the server block's directory and subdirectories. This means Ruby and all gems needed are installed under the server block's root directory or subdirectories
 * Secrets/environment variables are configured how???
-* Puma runs the application. 
+* Puma runs the Rails application
+* There is one instance (or parent instance) of Puma for each Rails app,
+responding to a different port
+* Nginx is configured to be a reverse proxy to each instance of Puma,
+mapping ports 80 and 443 to the appropriate ports for the instance of Puma for the app
+* There is one instance of Nginx on the server
+* The means the "server block" config file is different
+compared to the one for a static site
+* Nginx and some of the Puma config is well-described here: https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04
+* We likely need a `systemd` file for each Rails app
+* In the CodeDeploy config file for the app we set how to start and stop Puma for the app
+
+### Nginx
+
+### Puma
+We activate the sockets separately from Puma,
+so that we can restart Puma and the sockets won't lose any messages.
+Users won't perceive anything other than perhaps a slight delay
+when we deploy new versions of the application.
+
+What this means is a `systemd` service file for each web site,
+to start and stop Puma for the site,
+and a `systemd` socket file for each web site as well.
+
 Puma needs to be configured for production,
-like the obvious use port 80 and/or 443,
+like which port it's using to talk to Nginx,
 use socket for faster communication with Nginx,
 etc
-* There is one instance (or parent instance) of Puma for each Rails app
-* Nginx is configured to be a reverse proxy to Puma.
-This means the "server block" config file is a bit different
-* Nginx and some of the Puma config is well-described here: https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04
-* We likely need a `systemd` file for each Rails app. The question might be, though, how does CodeDeploy know how to start and stop an app?
 
 # RDS Postgres Instance
 TBD.
