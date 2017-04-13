@@ -63,8 +63,8 @@ that our customers wouldn't be happy with
 RDS doesn't allow us to make someone a Postgres superuser.
 This allows users to create databases, but not see each other's databases:
 ```
-create role user with createdb login password 'password';
-grant rds_superuser to user;
+create role *user* with createdb login password '*password*';
+grant rds_superuser to *user*;
 ```
 It remains to be seen if the above allows disabling foreign key constraints,
 which is why Postgres Rails database users need superuser.
