@@ -10,6 +10,16 @@ and the `systemd` socket definition file (if used or needed)
     * The IP:port requires management of the port allocation for each application
     * The way of specifying the two approaches may not be consistent between Nginx and Puma
 
+## Other Stuff
+On the initial deploy,
+we need to make the database,
+and seed it.
+On all deploys we have to run migrations,
+and re-seed the database (seed data might change).
+We also have to `bundle install`,
+for added gems,
+or updates to gems in `Gemfile.lock`.
+
 ## Puma Configuration
 There was documentation (see below) on what you needed to set up
 to have hot restarts with no loss of requests.
