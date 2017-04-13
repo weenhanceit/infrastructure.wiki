@@ -19,6 +19,7 @@ and re-seed the database (seed data might change).
 We also have to `bundle install`,
 for added gems,
 or updates to gems in `Gemfile.lock`.
+See: http://sfviapgh.com/blog/2016/2/18/how-to-deploy-rails-with-aws-codedeploy.
 
 ## Puma Configuration
 There was documentation (see below) on what you needed to set up
