@@ -56,4 +56,7 @@ use socket for faster communication with Nginx,
 etc
 
 # RDS Postgres Instance
-TBD.
+* Create a security group to control which EC2 instances can talk to the RDS instance
+* May have to ensure that Amazon isn't "helpfully" copying the data to a jurisdiction
+that our customers wouldn't be happy with
+
