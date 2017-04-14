@@ -68,4 +68,6 @@ grant rds_superuser to *user*;
 ```
 It remains to be seen if the above allows disabling foreign key constraints,
 which is why Postgres Rails database users need superuser.
+(We should really just give the user permission to disable foreign key constraints,
+if that's really all they need.)
 
