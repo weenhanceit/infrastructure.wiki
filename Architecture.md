@@ -10,8 +10,10 @@ The standard EC2 instance gets a new IP on each start
 
 ## Server Block
 A server block consists of:
-    * An Nginx config file
-    * A directory that holds all the files for the site or application.
+
+* An Nginx config file
+* A directory that holds all the files for the site or application.
+
 The site or application can have subdirectories within the top-level directory
 
 ## Rails Application
@@ -56,12 +58,12 @@ use socket for faster communication with Nginx,
 etc
 
 # RDS Postgres Instance
-* Create a security group to control which EC2 instances can talk to the RDS instance
+* Create a security group to control which source IPs (e.g. EC2 instances) and ports can talk to the RDS instance
 * May have to ensure that Amazon isn't "helpfully" copying the data to a jurisdiction
 that our customers wouldn't be happy with
 
 RDS doesn't allow us to make someone a Postgres superuser.
-This allows users to create databases, but not see each other's databases:
+The following allows users to create databases, but not see each other's databases:
 ```
 create role *user* with createdb login password '*password*';
 grant rds_superuser to *user*;
