@@ -1,8 +1,7 @@
 # Top-Level Components
 * An EC2 instance (t2.micro)
 * An RDS Postgres instance
-* Investigate how to get a more stable IP.
-The standard EC2 instance gets a new IP on each start
+* An Elastic IP, to give us a stable external IP address
 
 # EC 2 Instance
 * Nginx web server
