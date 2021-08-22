@@ -31,3 +31,10 @@ Thoughts on how to run services on my server in the basement.
 
 * No VMs. (I really like the idea of fucking around with a VM and destroying it if it's no good.)
 * Nginx container or native?
+
+## Build Pipeline
+
+### Static Site
+
+1. Push files to their versions directory.
+2. Change the symbolic link.
