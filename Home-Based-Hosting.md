@@ -2,7 +2,7 @@ It's too hard to go all at once to a Docker solution for hosting. Try just doing
 
 The high-level architecture is:
 
-* A VM for Postgres.
+* A VM for Postgres. The internet suggests 2 GB RAM minimum, but also suggests using less is fine, especially if your total amount of data is never going to get that big. 
 * A VM for applications, built just like the VM we built on Amazon, but a bit bigger in RAM. The current AWS machine has 8 GB disk and 1 GB RAM.
 * Another VM for applications, with Ubuntu 20.04. (Later, but need to consider it for sizing now.)
 * Eventually, another VM for trying Docker solutions.
