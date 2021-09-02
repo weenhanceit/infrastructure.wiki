@@ -11,8 +11,10 @@ The high-level architecture is:
 
 Plan:
 
-1. Create a VM and make sure we can get to it on port 22, then port 80, then port 443.
-2. Create accounts on the VM and try to SSH into it.
+1. Create a VM. :heavy_check_mark:
+2. Point DNS at it. :heavy_check_mark: 
+3. Make sure we can get to it on port 22 :heavy_check_mark:, then port 80 :heavy_check_mark:, then port 443.
+2. Create accounts on the VM :heavy_check_mark: and try to SSH into it :heavy_check_mark:.
 3. Create a static site on the home host, including its certificate, and point external DNS at it.
 3. Create the Postgres VM.
 4. Install Postgres and get it running (the horror, the horror).
