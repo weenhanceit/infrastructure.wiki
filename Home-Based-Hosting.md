@@ -14,8 +14,9 @@ Plan:
 1. Create a VM. :heavy_check_mark:
 2. Point DNS at it. :heavy_check_mark: 
 3. Make sure we can get to it on port 22 :heavy_check_mark:, then port 80 :heavy_check_mark:, then port 443 :heavy_check_mark:.
-2. Create accounts on the VM :heavy_check_mark: and try to SSH into it :heavy_check_mark:.
-3. Create a static site on the home host, including its certificate, and point external DNS at it :heavy_check_mark:.
-3. Create the Postgres VM.
-4. Install Postgres and get it running (the horror, the horror).
-6. Create one of the applications and get it running.
+4. Create accounts on the VM :heavy_check_mark: and try to SSH into it :heavy_check_mark:.
+5. Create a static site on the home host, including its certificate, and point external DNS at it :heavy_check_mark:.
+6. Create the Postgres VM :heavy_check_mark:.
+7. Install Postgres and get it running (the horror, the horror) :heavy_check_mark:.
+8. Disable ssh logins with password :heavy_check_mark: (https://www.cyberciti.biz/faq/how-to-disable-ssh-password-login-on-linux/).
+8. Create one of the applications and get it running.
