@@ -19,4 +19,4 @@ Plan:
 6. Create the Postgres VM :heavy_check_mark:.
 7. Install Postgres and get it running (the horror, the horror) :heavy_check_mark:.
 8. Disable ssh logins with password :heavy_check_mark: (https://www.cyberciti.biz/faq/how-to-disable-ssh-password-login-on-linux/).
-8. Create one of the applications and get it running.
+8. Create one of the applications and get it running. :heavy_check_mark: 
