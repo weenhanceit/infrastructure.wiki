@@ -20,3 +20,14 @@ Plan:
 7. Install Postgres and get it running (the horror, the horror) :heavy_check_mark:.
 8. Disable ssh logins with password :heavy_check_mark: (https://www.cyberciti.biz/faq/how-to-disable-ssh-password-login-on-linux/).
 8. Create one of the applications and get it running. :heavy_check_mark: 
+
+## Next Steps
+
+So that's all great, but how do we build new sites that use a newer OS?
+
+* The Nginx proxy is in the VM so we have to switch everyone at once. Maybe that's not so bad.
+* Alternatives?
+* Put the proxy on the host -- significant changes to the Nginx config files.
+* Put the proxy in another VM -- same.
+* Upgrade all the apps at once. Three apps and one static site. Ace, outages, infragua, plazachapina. This isn't out of reach.
+    * Upgrade the Rails version all the way, then upgrade Ruby for the O/S.
