@@ -31,3 +31,4 @@ So that's all great, but how do we build new sites that use a newer OS?
 * Put the proxy in another VM -- same.
 * Upgrade all the apps at once. Three apps and one static site. Ace, outages, infragua, plazachapina. This isn't out of reach.
     * Upgrade the Rails version all the way, then upgrade Ruby for the O/S.
+* Remember that we need a story for the certificates. With a longer outage we just create the new certificates one the new VM. Or we can copy the certificates from the old host -- doable, but enough of a pain that we would need to script it if we're just moving one site. But it we're moving the whole server, this is the preferred option. Or look into the other ways of authenticating that you own the site -- I'm not sure I like this. The plug-ins seem to be DNS-provider-specific, or you can do it manually, but maybe you don't have auto-renewal anymore. Copy is a known solution (but you can't `rsync` because some of the files are only readable by root).
