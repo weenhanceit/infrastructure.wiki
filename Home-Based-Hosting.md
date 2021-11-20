@@ -41,6 +41,7 @@ So that's all great, but how do we build new sites that use a newer OS?
 1. Make `carrillo`. :heavy_check_mark: 
 1. Copy carrillo's credentials. :heavy_check_mark: 
 1. Disable password logins.
+1. Add stuff to server.
 1. Upgrade Rails apps to 20.04 version of Ruby (2.7.0).
 1. Create apps on new server (Nginx configs, systemd stuff, directories for apps).
 1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost).
