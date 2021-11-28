@@ -39,7 +39,7 @@ So that's all great, but how do we build new sites that use a newer OS?
 1. Copy my credentials -- you can push them to the new one, but not pull them from the old one, because the old one needs the credentials. Maybe I could have used the `-A` flag to forward authentication to my desktop. :heavy_check_mark: 
 1. Make `carrillo`. :heavy_check_mark: 
 1. Copy carrillo's credentials. :heavy_check_mark: 
-1. Disable SSH with password.
+1. Disable SSH with password. :heavy_check_mark: 
 1. Download and run `build.sh`. :heavy_check_mark: 
 1. Upgrade Rails apps to 20.04 version of Ruby (2.7.0).
     * chapina. :heavy_check_mark:
