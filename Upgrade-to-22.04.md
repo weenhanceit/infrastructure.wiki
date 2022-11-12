@@ -1,27 +1,43 @@
-## 
-
 1. Build the machine (a-22-04) :heavy_check_mark: 
 1. Copy my credentials -- you can push them to the new one, but not pull them from the old one, because the old one needs the credentials. Maybe I could have used the `-A` flag to forward authentication to my desktop. :heavy_check_mark: 
 1. Make `carrillo`. :heavy_check_mark: 
 1. Copy carrillo's credentials. :heavy_check_mark: 
 1. Disable SSH with password. :heavy_check_mark: 
 1. Download and run `build.sh`. :heavy_check_mark: 
-1. Upgrade outages to Rails 6 at least, because Rails 5 doesn't support Ruby 3.
+1. Upgrade outages to Rails 6 at least, because Rails 5 doesn't support Ruby 3. :heavy_check_mark: 
 1. Upgrade Rails apps to 22.04 version of Ruby (3.0.2p107).
     * chapina. :heavy_check_mark: 
-    * outages.
+    * outages. :heavy_check_mark: 
     * acedashboard. :heavy_check_mark: 
 1. Create apps on new server (Nginx configs, systemd stuff, directories for apps). :heavy_check_mark: 
 1. Deploy apps on 22.04.
     * chapina. :heavy_check_mark: 
-    * outages.
+    * outages. :heavy_check_mark: 
     * acedashboard. :heavy_check_mark: 
     * infragua. :heavy_check_mark: 
-1. Install Lime Survey on the new server. https://manual.limesurvey.org/Transferring_an_installation.
-1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost). https://ivanderevianko.com/2019/03/migrate-letsencrypt-certificates-certbot-to-new-server.
-1. Make sure the a-22-04 VM starts automatically on reboot.
+1. Upgrade lots of gems that are causing dependabot warnings.
+1. Install Lime Survey on the new server. https://manual.limesurvey.org/Transferring_an_installation. :heavy_check_mark: 
+    1. Install PHP. (This adds Apache. WTF?) :heavy_check_mark: 
+    1. Update whatever needs to be updated? This was mostly installing some PHP pre-requisites. :heavy_check_mark: 
+1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost). https://ivanderevianko.com/2019/03/migrate-letsencrypt-certificates-certbot-to-new-server. These instructions are not up-to-date.
+1. Make sure the a-22-04 VM starts automatically on reboot. :heavy_check_mark: 
+1. Change the router's forwarding and test all five sites.
+1. Upgrade Lime Survey. https://manual.limesurvey.org/Upgrading_from_a_previous_version.
 1. Make a new Postgres server (`postgres-b`).
 1. Figure out how to migrate data and keep it up-to-date.
 1. Make a `postgres` CNAME. This may require finally installing dd-wrt on my router.
 1. Migrate all apps/services to use the `postgres` CNAME.
-1. Upgrade Lime Survey. https://manual.limesurvey.org/Upgrading_from_a_previous_version.
+
+
+## Moving Lime Survey
+
+The instructions are good, but missing some pre-requisites:
+
+```
+sudo apt install php php-fpm php-pgsql
+# Maybe:
+php -v
+sudo systemctl status php8.1-fpm.service
+```
+
+Also, make sure you un-pack as `sudo`, because some files/directories need specific permissions and owners.
