@@ -18,7 +18,7 @@
     * acedashboard. :heavy_check_mark: 
     * infragua. :heavy_check_mark: 
 1. Install Lime Survey on the new server. https://manual.limesurvey.org/Transferring_an_installation.
-1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost).
+1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost). https://ivanderevianko.com/2019/03/migrate-letsencrypt-certificates-certbot-to-new-server.
 1. Make sure the a-22-04 VM starts automatically on reboot.
 1. Make a new Postgres server (`postgres-b`).
 1. Figure out how to migrate data and keep it up-to-date.
