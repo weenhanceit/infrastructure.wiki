@@ -19,15 +19,16 @@
 1. Install Lime Survey on the new server. https://manual.limesurvey.org/Transferring_an_installation. :heavy_check_mark: 
     1. Install PHP. (This adds Apache. WTF?) :heavy_check_mark: 
     1. Update whatever needs to be updated? This was mostly installing some PHP pre-requisites. :heavy_check_mark: 
-1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost). https://ivanderevianko.com/2019/03/migrate-letsencrypt-certificates-certbot-to-new-server. These instructions are not up-to-date.
+    1. `tar` the `html` directory and then un`tar` it on the new machine as root, to set the user and permissions correctly.
+    1. Update the Nginx `sites-available` for limesurvey to the version of PHP on the new machine.
+1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost). https://ivanderevianko.com/2019/03/migrate-letsencrypt-certificates-certbot-to-new-server. These instructions are not up-to-date. :heavy_check_mark: 
 1. Make sure the a-22-04 VM starts automatically on reboot. :heavy_check_mark: 
-1. Change the router's forwarding and test all five sites.
+1. Change the router's forwarding and test all five sites. :heavy_check_mark: 
 1. Upgrade Lime Survey. https://manual.limesurvey.org/Upgrading_from_a_previous_version.
 1. Make a new Postgres server (`postgres-b`).
 1. Figure out how to migrate data and keep it up-to-date.
 1. Make a `postgres` CNAME. This may require finally installing dd-wrt on my router.
 1. Migrate all apps/services to use the `postgres` CNAME.
-
 
 ## Moving Lime Survey
 
