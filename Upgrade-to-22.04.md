@@ -34,7 +34,7 @@
 The instructions are good, but missing some pre-requisites:
 
 ```
-sudo apt install php php-fpm php-pgsql
+sudo apt install php php-fpm php-pgsql php-xml
 # Maybe:
 php -v
 sudo systemctl status php8.1-fpm.service
