@@ -17,7 +17,7 @@
     * infragua. :heavy_check_mark: 
 1. Upgrade lots of gems that are causing dependabot warnings.
 1. Install Lime Survey on the new server. https://manual.limesurvey.org/Transferring_an_installation. :heavy_check_mark: 
-    1. Install PHP. (This adds Apache. WTF? Apache fucks up Nginx. `apt purge apache2 apache2-bin`) :heavy_check_mark: Do `sudo apt php-fpm php-cli`.
+    1. Install PHP. (This adds Apache. WTF? Apache fucks up Nginx. `apt purge apache2 apache2-bin`) :heavy_check_mark: Do `sudo apt php-fpm php-cli php-mbstring`.
     1. Update whatever needs to be updated? This was mostly installing some PHP pre-requisites. :heavy_check_mark: 
     1. `tar` the `html` directory and then un`tar` it on the new machine as root, to set the user and permissions correctly.
     1. Update the Nginx `sites-available` for limesurvey to the version of PHP on the new machine.
