@@ -1,6 +1,27 @@
 Thoughts on how to run services on my server in the basement.
 
-## Network Architecture
+## Goals (January 2024)
+
+* A place to host Rails apps.
+* A place to host static web sites.
+* Easy Ruby upgrades.
+* Easy Rails upgrades.
+* Easy Database upgrades.
+* Painless certificates.
+
+## Static Web Sites
+
+This is a funny one. Do we really have a Docker image for this? It would be really thin, and since they're all the same, and presumably the base image of the other ones, the disk space occupied would be almost zero. RAM, too, in theory. 
+
+## Big Question -- Deploy
+
+What's the story in deploying the image, anyway? How do we get "seamless" transitions (considering that place don't actually get this)?
+
+## Silly Thoughts
+
+* If I use Alpine in production, it would be great if it were easy to also deploy Debian. That way if Alpine has a problem, I could just deploy Debian until I resolve it, plus Debian has more tools, if the problem is network-related, for example.
+
+## Network Architecture (a few years old now)
 
 ### A
 
