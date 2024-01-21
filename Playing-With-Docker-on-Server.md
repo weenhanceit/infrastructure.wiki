@@ -28,4 +28,41 @@ Swap:            0B          0B          0B
 1. Log out and back in.
 1. `docker run hello-world`.
 
+## Traefik
 
+https://doc.traefik.io/traefik/getting-started/install-traefik/.
+
+Copy the config file from the install page:
+
+```
+wget -O traefik.yml https://raw.githubusercontent.com/traefik/traefik/v2.10/traefik.sample.yml
+```
+
+This following is a security issue for production, but I want to see the dashboard:
+
+Edit `traefik.yml` so that this part looks like this:
+
+```
+api:
+  # Enable the API in insecure mode
+  #
+  # Optional
+  # Default: false
+  #
+  insecure: true
+
+  # Enabled Dashboard
+  #
+  # Optional
+  # Default: true
+  #
+  dashboard: true
+```
+
+(Make sure you say `dashboard: true`.)
+
+Use the Docker image:
+
+```
+docker run -d -p 8080:8080 -p 80:80 -v $PWD/traefik.yml:/etc/traefik/traefik.yml traefik:v2.10
+```
