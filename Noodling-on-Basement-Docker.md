@@ -9,6 +9,12 @@ Thoughts on how to run services on my server in the basement.
 * Easy Database upgrades.
 * Painless certificates.
 
+## Hosting Rails
+
+* `bundle install`.
+* `bin/rails db:migrate`
+* Assets compile.
+
 ## Static Web Sites
 
 This is a funny one. Do we really have a Docker image for this? It would be really thin, and since they're all the same, and presumably the base image of the other ones, the disk space occupied would be almost zero. RAM, too, in theory. 
@@ -20,6 +26,11 @@ What's the story in deploying the image, anyway? How do we get "seamless" transi
 ## Silly Thoughts
 
 * If I use Alpine in production, it would be great if it were easy to also deploy Debian. That way if Alpine has a problem, I could just deploy Debian until I resolve it, plus Debian has more tools, if the problem is network-related, for example.
+
+## Nginx
+I asked Google about where to put Nginx. I mostly found clueless posts from hobbyists like me, or recognition that it's a difficult question. As I thought, making the static assets from the Rails app available to another container builds in all sorts of tricky dependencies. Putting Nginx in the host makes sense in many ways. It is, after all, the reverse proxy that divvies up requests. You're going to need one anyway, to proxy to the different app containers.
+
+So is this what Traefix is supports to do?
 
 ## Network Architecture (a few years old now)
 
