@@ -66,3 +66,7 @@ Use the Docker image:
 ```
 docker run -d -p 8080:8080 -p 80:80 -v $PWD/traefik.yml:/etc/traefik/traefik.yml traefik:v2.10
 ```
+
+Browse to `http://docker-test:8080/dashboard/` and you should see the dashboard. Navigate around in it to see things like the services running. (We made the VM with tap networking, and the Traefik container is listening to the VM's ports 8080 and 80. I guess we'd need to add 443 as well.)
+
+You need to run the different containers from `docker compose`. You can run `up` on specific services at different times. Starting them individually by `docker` alone is missing something that Traefik must use to discover the services. Ah, for sure one thing is that the label was getting something from the environment when running in `docker compose`. (See what back ticks do in a YAML file -- they get the value from the environment for the thing in between the back ticks.)
