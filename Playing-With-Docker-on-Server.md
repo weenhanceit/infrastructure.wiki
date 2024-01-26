@@ -70,3 +70,14 @@ docker run -d -p 8080:8080 -p 80:80 -v $PWD/traefik.yml:/etc/traefik/traefik.yml
 Browse to `http://docker-test:8080/dashboard/` and you should see the dashboard. Navigate around in it to see things like the services running. (We made the VM with tap networking, and the Traefik container is listening to the VM's ports 8080 and 80. I guess we'd need to add 443 as well.)
 
 You need to run the different containers from `docker compose`. You can run `up` on specific services at different times. Starting them individually by `docker` alone is missing something that Traefik must use to discover the services. Ah, for sure one thing is that the label was getting something from the environment when running in `docker compose`. (See what back ticks do in a YAML file -- they get the value from the environment for the thing in between the back ticks.)
+
+## Thoughts on Overall Architecture
+
+I was thinking that Kamal was, in a sense, behind Traefik. But it's more like:
+
+- Kamal provisions operation system instances, like we would have done with Chef or Puppet, although Kamal is much simpler.
+- One of the things Kamal provisions is Traefik (Where? Is that what the "primary" server is for?).
+- Individual services are run by Kamal as Docker containers. I'm guessing that Kamal just runs everything itself through command line arguments to Docker. It can probably skip Docker Compose, although some of the Kamal configuration looks very similar to `docker-compose.yml` syntax.
+
+So Kamal is on top of the O/S, Traefik, and Docker. Still unknown: Who load balances? Is there a master Traefik in front of the O/S instances?
+
