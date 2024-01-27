@@ -71,6 +71,13 @@ Browse to `http://docker-test:8080/dashboard/` and you should see the dashboard.
 
 You need to run the different containers from `docker compose`. You can run `up` on specific services at different times. Starting them individually by `docker` alone is missing something that Traefik must use to discover the services. Ah, for sure one thing is that the label was getting something from the environment when running in `docker compose`. (See what back ticks do in a YAML file -- they get the value from the environment for the thing in between the back ticks.)
 
+## Total Adventure Getting Dockerfile Right
+
+So I took the Rails `Dockerfile` and dropped it in the ACE website app.
+
+* The Dockerfile seems to be built for the latest way Rails deals with the front-end. So it doesn't leave `npm` and `yarn` in the image. It just uses them to build the assets and then finishes the image from an earlier layer. I had to explicitly copy the executables after they were built.
+* The `docker-compose.yml` (maybe this can just be `compose.yml` now?) for production is quite different from my development one. The secrets that are set in `.env` do _not_ get passed automatically to the containers. You have to have entries in the `environment` thingy that explicitly set the container's environment to `docker compose`'s environment.
+
 ## Thoughts on Overall Architecture
 
 I was thinking that Kamal was, in a sense, behind Traefik. But it's more like:
