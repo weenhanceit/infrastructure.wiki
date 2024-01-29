@@ -15,12 +15,13 @@ Swap:            0B          0B          0B
 ```
 
 1. Created the VM from 22.04.3.
-1. Installed Docker as part of the installation.
+1. DON'T DO THIS! The fucked-up Snap installation is out-of-date and has major bugs. I don't know how many hours I wasted on this. Don't _ever_ install anything with Snap! Installed Docker as part of the installation.
+1. Google for the instructions to install Docker from Docker `apt` repos.
 1. Wanted to add `reid` to the `docker` group, but the group didn't exist.
 1. Do the steps [here](https://docs.docker.com/engine/install/linux-postinstall/).
 1. `sudo groupadd docker`.
 1. `sudo usermod -aG docker $USER`.
-1. Then, because Fuck Canonical:
+1. If you have to use Snap, then, because Fuck Canonical:
     ```
     sudo snap disable docker
     sudo snap enable docker
