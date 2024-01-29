@@ -80,11 +80,17 @@ So I took the Rails `Dockerfile` and dropped it in the ACE website app.
 * The `docker-compose.yml` (maybe this can just be `compose.yml` now?) for production is quite different from my development one. The secrets that are set in `.env` do _not_ get passed automatically to the containers. You have to have entries in the `environment` thingy that explicitly set the container's environment to `docker compose`'s environment.
 * This experience shows how I didn't really understand Docker and Compose when I built the development images. I would like to understand better when the container is re-created. I may be able to leave more of the gems and cached stuff in the container, rather than in the local file system. 
 
+## Getting it Going
+
+Eventually, I got the to point where `docker compose up -d` would start all the containers, and start the Rails server. Although I had kind of hand-initialized the database, so I should probably destroy the volume and see if it all comes up nicely now.
+
+On the Traefik VM, `curl -H ace.traefik.localhost localhost:3000` will get the Ace homepage.
+
 ## Thoughts on Overall Architecture
 
 I was thinking that Kamal was, in a sense, behind Traefik. But it's more like:
 
-- Kamal provisions operation system instances, like we would have done with Chef or Puppet, although Kamal is much simpler.
+- Kamal provisions operating system instances, like we would have done with Chef or Puppet, although Kamal is much simpler.
 - One of the things Kamal provisions is Traefik (Where? Is that what the "primary" server is for?).
 - Individual services are run by Kamal as Docker containers. I'm guessing that Kamal just runs everything itself through command line arguments to Docker. It can probably skip Docker Compose, although some of the Kamal configuration looks very similar to `docker-compose.yml` syntax.
 
