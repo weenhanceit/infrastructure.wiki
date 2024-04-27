@@ -96,3 +96,6 @@ I was thinking that Kamal was, in a sense, behind Traefik. But it's more like:
 
 So Kamal is on top of the O/S, Traefik, and Docker. Still unknown: Who load balances? Is there a master Traefik in front of the O/S instances?
 
+## Random Notes
+
+fly.io seems to be an interesting option. https://fly.io/ruby-dispatch/flyio-heart-kamal/ claims it's even similar to Kamal.
