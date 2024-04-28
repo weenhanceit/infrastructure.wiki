@@ -1,3 +1,5 @@
+[Edit: Don't do this. It's clumsy, doesn't work for many types of apps, and locks you in to AWS.]
+
 The following applies to static web sites and web applications, equally:
 
 * Need to install the CodeDeploy agent on the EC2 instance. Added to `build.sh` script based on http://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install.html#codedeploy-agent-operations-install-ubuntu and what was already installed
