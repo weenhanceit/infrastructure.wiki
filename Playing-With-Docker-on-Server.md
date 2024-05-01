@@ -72,6 +72,10 @@ Browse to `http://docker-test:8080/dashboard/` and you should see the dashboard.
 
 You need to run the different containers from `docker compose`. You can run `up` on specific services at different times. Starting them individually by `docker` alone is missing something that Traefik must use to discover the services. Ah, for sure one thing is that the label was getting something from the environment when running in `docker compose`. (See what back ticks do in a YAML file -- they get the value from the environment for the thing in between the back ticks.)
 
+With everything in one `compose.yml` file, just run `docker compose up -d` to run everything in the `compose.yml` and daemonize it. If you add `restart: always` to each service in the `compose.yml`, the services will start when the Docker service starts, i.e. on boot of the server.
+
+Ideally, I think I'm going for a world where each app is its own `compose.yml`, but they're all on the same network. I'm pretty sure I can do that, but I don't know how.
+
 ## Total Adventure Getting Dockerfile Right
 
 So I took the Rails `Dockerfile` and dropped it in the ACE website app.
