@@ -1,3 +1,7 @@
+## TL;DR
+
+Upgrade, don're re-install. And trying to create two partitions was a waste.
+
 ## Options
 
 * Wait for 24.04.1 and upgrade (~August).
@@ -22,3 +26,10 @@
 * Fuck. This "put root on a separate file system" is a crock of shit. There are so many things that might not work right: All the stuff I upgrade will put stuff on a `/var` on the main device, and then I'll have all sorts of stuff our of sync. I'll have to, at the least, mount my file system at `/var`, and how do I delete what was created by the upgrade? I guess I move the newly installed directory, and then copy it over if, without removing anything that was there already.
 * OR, I build the new, then mount only the `libvirt` stuff on `/dev/sda3`. But that pretty much locks me in to having lots of unused space for other things.
 * I think the people recommend a clean install are full-of-shit tech bros who like to gate-keep everything. Fucking assholes. There is so much shit to get you back to a working system, if you're actually doing something with your system that isn't in `/home`.
+
+## Why Are Separate File Systems a Waste?
+
+* You have to guess what you want to put on a file system.
+* That means you have a pretty good idea of the underlying software -- it's not just a blanket thing.
+* Once you start splitting up the disk, you get into the space utilization guessing issue.
+* It would make sense to, for example, put your databases somewhere accessible.
