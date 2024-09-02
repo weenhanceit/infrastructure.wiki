@@ -29,6 +29,8 @@ Postgres has a major annoyance: Upgrading the software version requires an upgra
 
 (https://github.com/weenhanceit/infrastructure/wiki/Postgres-Upgrade.)
 
+Zero-downtime seems to be achieved by the typical replication model: Bring up a new DB, copy a snapshot, start replication, cut-over when done. I'd like to find detailed instructions as I can think of all sorts of details that I'm missing here (e.g. specific timing of things so we replicate _everything_ after the snapshot).
+
 ## Silly Thoughts
 
 * If I use Alpine in production, it would be great if it were easy to also deploy Debian. That way if Alpine has a problem, I could just deploy Debian until I resolve it, plus Debian has more tools, if the problem is network-related, for example.
