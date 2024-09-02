@@ -23,6 +23,12 @@ This is a funny one. Do we really have a Docker image for this? It would be real
 
 What's the story in deploying the image, anyway? How do we get "seamless" transitions (considering that place don't actually get this)?
 
+## Database
+
+Postgres has a major annoyance: Upgrading the software version requires an upgrade to the data files. Upgrades are well-supported, but they're well-supported by having both versions of Postgres installed on the "server" at the same time, which doesn't fit the container model very well.
+
+(https://github.com/weenhanceit/infrastructure/wiki/Postgres-Upgrade.)
+
 ## Silly Thoughts
 
 * If I use Alpine in production, it would be great if it were easy to also deploy Debian. That way if Alpine has a problem, I could just deploy Debian until I resolve it, plus Debian has more tools, if the problem is network-related, for example.
