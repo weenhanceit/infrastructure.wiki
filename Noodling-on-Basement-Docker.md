@@ -30,7 +30,7 @@ What's the story in deploying the image, anyway? How do we get "seamless" transi
 ## Nginx
 I asked Google about where to put Nginx. I mostly found clueless posts from hobbyists like me, or recognition that it's a difficult question. As I thought, making the static assets from the Rails app available to another container builds in all sorts of tricky dependencies. Putting Nginx in the host makes sense in many ways. It is, after all, the reverse proxy that divvies up requests. You're going to need one anyway, to proxy to the different app containers.
 
-So is this what Traefix is supports to do?
+So is this what Traefix is supposed to do?
 
 ## Network Architecture (a few years old now)
 
@@ -52,7 +52,7 @@ So is this what Traefix is supports to do?
 ### A
 
 * Two VMs, Blue and Green. One is always the production VM. The other is to deploy new stuff.
-* One Postgres container that keeps its data on the host's file system (so Blue and Green can share it). That means a database cluster. Ouch. Hmmm. If they both use the same data, then how do we test new database configs? We don't. We're not architecting AWS here. Maybe we do the basic replication model and accept a minute or two of downtime to switch. But then we have database that we can't sync because they have different data. This is not so much on the Docker model as it is inherent in Databases.
+* One Postgres container that keeps its data on the host's file system (so Blue and Green can share it). That means a database cluster. Ouch. Hmmm. If they both use the same data, then how do we test new database configs? We don't. We're not architecting AWS here. Maybe we do the basic replication model and accept a minute or two of downtime to switch. But then we have databases that we can't sync because they have different data. This is not so much on the Docker model as it is inherent in Databases.
 * One Nginx container. It has to get its configuration from a folder such that we can add and remove web server containers dynamically (with maybe an `nginx -s reload`).
 * One Redis container for each application that needs it. Much complexity is saved by using a default Redis configuration for each application.
 * One or more Puma/Rails containers for each application. 
