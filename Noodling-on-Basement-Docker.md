@@ -19,6 +19,8 @@ Thoughts on how to run services on my server in the basement.
 
 This is a funny one. Do we really have a Docker image for this? It would be really thin, and since they're all the same, and presumably the base image of the other ones, the disk space occupied would be almost zero. RAM, too, in theory. 
 
+All the blog posts that pop up at the top of a search just put Nginx in the container -- actually, they build on the Nginx container and just add the static files. But they're obviously blog posts from people who aren't doing this in production.
+
 ## Big Question -- Deploy
 
 What's the story in deploying the image, anyway? How do we get "seamless" transitions (considering that place don't actually get this)?
