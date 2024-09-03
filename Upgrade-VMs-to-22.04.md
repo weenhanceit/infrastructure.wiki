@@ -42,3 +42,19 @@ sudo systemctl status php8.1-fpm.service
 ```
 
 Also, make sure you un-pack as `sudo`, because some files/directories need specific permissions and owners.
+
+## Upgrading Lime Survey
+
+The instructions are pretty crappy. No wonder they keep saying, "do a backup." People probably fuck it up all the time.
+
+```
+wget https://download.limesurvey.org/latest-master/limesurvey6.6.2+240827.zip # Get the URL for the latest version.
+sudo systemctl stop php8.1-fpm.service # The PHP version will change with the O/S version.
+cd /var/www/limesurvey.verapax.org/
+cp -ar html html.bak
+cd html
+rm -r limesurvey
+mkdir -p html/limesurvey/application/config
+cp -a html.bak/limesurvey/application/config/security.php html.bak/limesurvey/application/config/config.php html/limesurvey/application/config
+cp -ar html.bak/limesurvey/upload html/limesurvey
+```
