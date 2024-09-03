@@ -53,8 +53,13 @@ sudo systemctl stop php8.1-fpm.service # The PHP version will change with the O/
 cd /var/www/limesurvey.verapax.org/
 cp -ar html html.bak
 cd html
-rm -r limesurvey
-mkdir -p html/limesurvey/application/config
-cp -a html.bak/limesurvey/application/config/security.php html.bak/limesurvey/application/config/config.php html/limesurvey/application/config
-cp -ar html.bak/limesurvey/upload html/limesurvey
+sudo rm -rf limesurvey # Some files in tmp are created by the web server and can't be deleted by the ordinary user.
+mkdir -p limesurvey/application/config
+cp -a ../html.bak/limesurvey/application/config/security.php ../html.bak/limesurvey/application/config/config.php limesurvey/application/config
+cp -ar ../html.bak/limesurvey/upload limesurvey
+unzip ~/limesurvey6.6.2+240827.zip
+sudo chown -R :www-data limesurvey/
+sudo chmod -R g+w limesurvey/tmp
+sudo chmod -R g+w limesurvey/upload/
+sudo chmod -R g+w limesurvey/application/config
 ```
