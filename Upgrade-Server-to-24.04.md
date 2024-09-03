@@ -2,6 +2,14 @@
 
 Upgrade, don're re-install. And trying to create two partitions was a waste.
 
+## As-Built
+
+The upgrade to 22.04 broke the sites. I re-installed `libvirt-daemon` and they magically started working.
+
+The upgrade to 24.04 went without a hitch. 
+
+I discovered that Lime Survey was broken. It looks like the database upgrade broke it.
+
 ## Options
 
 * Wait for 24.04.1 and upgrade (~August).
