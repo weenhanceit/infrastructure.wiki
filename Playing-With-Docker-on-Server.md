@@ -80,7 +80,7 @@ Ideally, I think I'm going for a world where each app is its own `compose.yml`, 
 
 So I took the Rails `Dockerfile` and dropped it in the ACE website app.
 
-* The Dockerfile seems to be built for the latest way Rails deals with the front-end. So it doesn't leave `npm` and `yarn` in the image. It just uses them to build the assets and then finishes the image from an earlier layer. I had to explicitly copy the executables after they were built.
+* The Dockerfile seems to be built for the latest way Rails deals with the front-end. So it doesn't leave `npm` and `yarn` in the image. It just uses them to build the assets and then finishes the image from an earlier layer. I had to explicitly copy the executables after they were built. [Edit.] I'm not sure what I meant by the preceding, because the build should build the assets and then we don't need `npm` or `yarn` anymore.
 * The `docker-compose.yml` (maybe this can just be `compose.yml` now?) for production is quite different from my development one. The secrets that are set in `.env` do _not_ get passed automatically to the containers. You have to have entries in the `environment` thingy that explicitly set the container's environment to `docker compose`'s environment.
 * This experience shows how I didn't really understand Docker and Compose when I built the development images. I would like to understand better when the container is re-created. I may be able to leave more of the gems and cached stuff in the container, rather than in the local file system. 
 
