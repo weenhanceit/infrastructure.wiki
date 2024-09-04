@@ -24,9 +24,9 @@
 1. [When we're ready to move] Copy letsencrypt directory (do when moving so a renewal doesn't get lost). https://ivanderevianko.com/2019/03/migrate-letsencrypt-certificates-certbot-to-new-server. These instructions are not up-to-date. :heavy_check_mark: 
 1. Make sure the a-22-04 VM starts automatically on reboot. :heavy_check_mark: 
 1. Change the router's forwarding and test all five sites. :heavy_check_mark: 
-1. Upgrade Lime Survey. https://manual.limesurvey.org/Upgrading_from_a_previous_version.
+1. Upgrade Lime Survey. https://manual.limesurvey.org/Upgrading_from_a_previous_version. :heavy_check_mark: 
 1. Make a new Postgres server (`postgres-b`).
-1. Figure out how to migrate data and keep it up-to-date.
+1. Figure out how to migrate data and keep it up-to-date. :heavy_check_mark: 
 1. Make a `postgres` CNAME. This may require finally installing dd-wrt on my router.
 1. Migrate all apps/services to use the `postgres` CNAME.
 
