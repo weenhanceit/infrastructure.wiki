@@ -6,7 +6,11 @@ Upgrade, don're re-install. And trying to create two partitions was a waste.
 
 The upgrade to 22.04 broke the sites. I re-installed `libvirt-daemon` and they magically started working.
 
-The upgrade to 24.04 went without a hitch. 
+The upgrade to 24.04 went without a hitch. Well, except that I had to do the now traditional:
+
+```
+sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+```
 
 I discovered that Lime Survey was broken. It looks like the database upgrade broke it.
 
