@@ -103,3 +103,9 @@ So Kamal is on top of the O/S, Traefik, and Docker. Still unknown: Who load bala
 ## Random Notes
 
 fly.io seems to be an interesting option. https://fly.io/ruby-dispatch/flyio-heart-kamal/ claims it's even similar to Kamal.
+
+## Outstanding Questions
+
+* What's a good way to test this? I want to be able to look like I'm coming to the same IP with different URLs, like I do now with Nginx figuring out where to route the request. But I want to do this while the real sites are still live and DNS is pointing where it should. I know how to make the requests from `curl`, but I'd like to do it from the browser. Did I figure out how to do that? Looks like maybe just host file, although maybe I can make a Chrome profile to use a different host file.
+* How to build Rails docker containers that run migrations and build assets?
+* Put Traefik in front of a bunch of containers in a VM, rather than services on separate machines?
