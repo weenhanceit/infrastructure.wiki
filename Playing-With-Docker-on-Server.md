@@ -29,6 +29,9 @@ Swap:            0B          0B          0B
 1. Log out and back in.
 1. `docker run hello-world`.
 
+
+I gave the VM 12 GB of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`.
+
 ## Traefik
 
 https://doc.traefik.io/traefik/getting-started/install-traefik/.
