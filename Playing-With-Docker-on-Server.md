@@ -14,7 +14,7 @@ Mem:          7.6Gi       4.7Gi       606Mi       2.0Mi       2.4Gi       2.7Gi
 Swap:            0B          0B          0B
 ```
 
-1. Created the VM from 22.04.3.
+1. Created the VM from 22.04.3. [Update] Created one from 24.04.1. Set macvtap device to: `enp0s31f6`. This appears to be a magic number I got from somewhere and use forever.
 1. DON'T DO THIS! The fucked-up Snap installation is out-of-date and has major bugs. I don't know how many hours I wasted on this. Don't _ever_ install anything with Snap! Installed Docker as part of the installation.
 1. Google for the instructions to install Docker from Docker `apt` repos.
 1. Wanted to add `reid` to the `docker` group, but the group didn't exist.
@@ -26,11 +26,11 @@ Swap:            0B          0B          0B
     sudo snap disable docker
     sudo snap enable docker
     ```
-1. Log out and back in.
+1. Log out and back in. Or `newgrp docker`.
 1. `docker run hello-world`.
 
 
-I gave the VM 12 GB of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`. That's still rather a lot, I feel. The VM that has the apps now is using about 11 GB, so about the same. Presumably the savings start to happen after I have more containers running (but when will I have more apps).
+I gave the VM 12 GB [24.04 25 GB] of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`. That's still rather a lot, I feel. The VM that has the apps now is using about 11 GB, so about the same. Presumably the savings start to happen after I have more containers running (but when will I have more apps).
 
 ## Traefik
 
