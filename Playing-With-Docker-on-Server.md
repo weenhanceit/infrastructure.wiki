@@ -1,4 +1,4 @@
-Memory before creating a VM for Docker:
+Memory before creating a VM for Docker (`free -h`):
 
 ```
               total        used        free      shared  buff/cache   available
@@ -12,6 +12,14 @@ Memory after creating another VM with 2 GB RAM:
               total        used        free      shared  buff/cache   available
 Mem:          7.6Gi       4.7Gi       606Mi       2.0Mi       2.4Gi       2.7Gi
 Swap:            0B          0B          0B
+```
+
+Memory after create another VM with 3 GB RAM. Also, the host is now 24.04.1:
+
+```
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       6.4Gi       482Mi       1.9Mi       1.0Gi       1.2Gi
+Swap:             0B          0B          0B
 ```
 
 1. Created the VM from 22.04.3. [Update] Created one from 24.04.1. Set macvtap device to: `enp0s31f6`. This appears to be a magic number I got from somewhere and use forever.
