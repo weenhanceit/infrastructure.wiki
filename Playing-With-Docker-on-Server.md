@@ -42,6 +42,11 @@ gem install kamal
 
 If installing like the above, you need to add to your `PATH`. The executable is in `~/.gem/bin/`.
 
+
+## Configuring
+
+`accessories` is how you set up things like the database server.
+
 ## Traefik
 
 LOL. Kamal 2 doesn't use Traefik. Useless bit of learning follows.
