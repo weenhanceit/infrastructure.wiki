@@ -32,7 +32,19 @@ Swap:            0B          0B          0B
 
 I gave the VM 12 GB [24.04 25 GB] of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`. That's still rather a lot, I feel. The VM that has the apps now is using about 11 GB, so about the same. Presumably the savings start to happen after I have more containers running (but when will I have more apps).
 
+## Install Kamal on Laptop
+
+I want this everywhere. Do I install it as `root`? Probably.
+
+```bash
+gem install kamal
+```
+
+If installing like the above, you need to add to your `PATH`. The executable is in `~/.gem/bin/`.
+
 ## Traefik
+
+LOL. Kamal 2 doesn't use Traefik. Useless bit of learning follows.
 
 https://doc.traefik.io/traefik/getting-started/install-traefik/.
 
@@ -108,6 +120,12 @@ So Kamal is on top of the O/S, Traefik, and Docker. Still unknown: Who load bala
 fly.io seems to be an interesting option. https://fly.io/ruby-dispatch/flyio-heart-kamal/ claims it's even similar to Kamal.
 
 ## Outstanding Questions
+
+Kamal 2 questions:
+
+* How to run Kamal logging in as a regular user and not `root`? Looks like you just install Docker by hand, which I did: https://kamal-deploy.org/docs/configuration/ssh/. Then set the SSH user in the config file.
+
+Kamal 1 questions. Some are still valid:
 
 * What's a good way to test this? I want to be able to look like I'm coming to the same IP with different URLs, like I do now with Nginx figuring out where to route the request. But I want to do this while the real sites are still live and DNS is pointing where it should. I know how to make the requests from `curl`, but I'd like to do it from the browser. Did I figure out how to do that? Looks like maybe just host file, although maybe I can make a Chrome profile to use a different host file.
 * How to build Rails docker containers that run migrations and build assets?
