@@ -55,6 +55,14 @@ If installing like the above, you need to add to your `PATH`. The executable is 
 
 `accessories` is how you set up things like the database server.
 
+There's a command to test the registry set-up, and the registry set-up isn't as easy as they lead you to think: `kamal registry login`.
+
+`config.yml` is YAML, so you have to be really careful about indentation. The example file that's generated makes it easy to uncomment without really thinking about the level of indentation.
+
+It looks like accessories run on `roles`, and the `role` are defined in the `servers` section. I haven't explored why you define an accessory on a `host` or `hosts`.
+
+I spun my wheels a long time on secrets. Kamal will take what's in your `.env` and arrange for it to be in a file in the host that can be used to pass the environment to the container. 
+
 ## Traefik
 
 LOL. Kamal 2 doesn't use Traefik. Useless bit of learning follows.
