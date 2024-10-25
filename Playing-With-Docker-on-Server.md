@@ -38,7 +38,7 @@ Swap:             0B          0B          0B
 1. `docker run hello-world`.
 
 
-I gave the VM 12 GB [24.04 25 GB] of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`. That's still rather a lot, I feel. The VM that has the apps now is using about 11 GB, so about the same. Presumably the savings start to happen after I have more containers running (but when will I have more apps).
+I gave the VM 12 GB [24.04 25 GB no it has 12 GB WTF?] of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`. That's still rather a lot, I feel. The VM that has the apps now is using about 11 GB, so about the same. Presumably the savings start to happen after I have more containers running (but when will I have more apps).
 
 ## Install Kamal on Laptop
 
@@ -59,12 +59,36 @@ There's a command to test the registry set-up, and the registry set-up isn't as 
 
 `config.yml` is YAML, so you have to be really careful about indentation. The example file that's generated makes it easy to uncomment without really thinking about the level of indentation.
 
-It looks like accessories run on `roles`, and the `role` are defined in the `servers` section. I haven't explored why you define an accessory on a `host` or `hosts`.
+It looks like accessories run on `roles`, and the `role`s are defined in the `servers` section. I haven't explored why you define an accessory on a `host` or `hosts`.
 
 I spun my wheels a long time on secrets. In the end, I chose to use the `.env` approach. _If you use Kamal and `dotenv` correctly_, Kamal will take what's in your `.env` and arrange for it to be in a file in the host that can be used to pass the environment to the container. What no one tells you is that you have to prefix your commands with `dotenv`, like so:
 
 ```bash
 dotenv kamal deploy
+```
+
+## Something
+
+
+
+Kamal in a 3 GB RAM Ubuntu 24.04 VM:
+
+```
+               total        used        free      shared  buff/cache   available
+Mem:           2.8Gi       1.1Gi       217Mi        29Mi       1.9Gi       1.8Gi
+Swap:          2.3Gi       268Ki       2.3Gi
+```
+
+Disk:
+
+```
+Filesystem                         Size  Used Avail Use% Mounted on
+tmpfs                              292M  1.7M  290M   1% /run
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  7.9G  2.8G  75% /
+tmpfs                              1.5G     0  1.5G   0% /dev/shm
+tmpfs                              5.0M     0  5.0M   0% /run/lock
+/dev/vda2                          2.0G   95M  1.7G   6% /boot
+tmpfs                              292M   12K  291M   1% /run/user/1000
 ```
 
 ## Traefik
