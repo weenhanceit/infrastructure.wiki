@@ -24,7 +24,7 @@ Swap:             0B          0B          0B
 
 1. Created the VM from 22.04.3. [Update] Created one from 24.04.1. Set macvtap device to: `enp0s31f6`. This appears to be a magic number I got from somewhere and use forever.
 1. DON'T DO THIS! The fucked-up Snap installation is out-of-date and has major bugs. I don't know how many hours I wasted on this. Don't _ever_ install anything with Snap! Installed Docker as part of the installation.
-1. Google for the instructions to install Docker from Docker `apt` repos.
+1. Google for the [instructions to install Docker](https://docs.docker.com/engine/install/ubuntu/) from Docker `apt` repos.
 1. Wanted to add `reid` to the `docker` group, but the group didn't exist.
 1. Do the steps [here](https://docs.docker.com/engine/install/linux-postinstall/).
 1. `sudo groupadd docker`.
