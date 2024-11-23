@@ -9,6 +9,8 @@ Thoughts on how to run services on my server in the basement.
 * Easy Database upgrades.
 * Painless certificates.
 
+Kamal 2 does a bunch of the above for me.
+
 ## Hosting Rails
 
 * `bundle install`.
