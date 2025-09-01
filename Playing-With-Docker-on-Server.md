@@ -37,6 +37,7 @@ Swap:             0B          0B          0B
 1. Log out and back in. Or `newgrp docker`.
 1. `docker run hello-world`.
 
+[The default Ubuntu install uses LVM, and the LVM helpfully says, "well, if you want an LVM, you want to add space later." WTF? If you say, "later with the LVM stuff," it will use the whole disk.]
 
 I gave the VM 12 GB [24.04 25 GB no it has 12 GB WTF?] of disk. That's maybe not enough. Docker takes about 1.2 GB just for the executables. Snap takes 1.8 GB in `/snap`. That's still rather a lot, I feel. The VM that has the apps now is using about 11 GB, so about the same. Presumably the savings start to happen after I have more containers running (but when will I have more apps).
 
