@@ -70,8 +70,6 @@ dotenv kamal deploy
 
 ## Something
 
-
-
 Kamal in a 3 GB RAM Ubuntu 24.04 VM:
 
 ```
@@ -91,6 +89,41 @@ tmpfs                              5.0M     0  5.0M   0% /run/lock
 /dev/vda2                          2.0G   95M  1.7G   6% /boot
 tmpfs                              292M   12K  291M   1% /run/user/1000
 ```
+
+## Total Adventure Getting Dockerfile Right
+
+So I took the Rails `Dockerfile` and dropped it in the ACE website app.
+
+* The Dockerfile seems to be built for the latest way Rails deals with the front-end. So it doesn't leave `npm` and `yarn` in the image. It just uses them to build the assets and then finishes the image from an earlier layer. I had to explicitly copy the executables after they were built. [Edit.] I'm not sure what I meant by the preceding, because the build should build the assets and then we don't need `npm` or `yarn` anymore.
+* The `docker-compose.yml` (maybe this can just be `compose.yml` now?) for production is quite different from my development one. The secrets that are set in `.env` do _not_ get passed automatically to the containers. You have to have entries in the `environment` thingy that explicitly set the container's environment to `docker compose`'s environment.
+* This experience shows how I didn't really understand Docker and Compose when I built the development images. I would like to understand better when the container is re-created. I may be able to leave more of the gems and cached stuff in the container, rather than in the local file system. 
+
+## Getting it Going
+
+Eventually, I got the to point where `docker compose up -d` would start all the containers, and start the Rails server. Although I had kind of hand-initialized the database, so I should probably destroy the volume and see if it all comes up nicely now.
+
+On the Traefik VM, `curl -H ace.traefik.localhost localhost:3000` will get the Ace homepage.
+
+## Thoughts on Overall Architecture
+
+I was thinking that Kamal was, in a sense, behind Traefik. But it's more like:
+
+- Kamal provisions operating system instances, like we would have done with Chef or Puppet, although Kamal is much simpler.
+- One of the things Kamal provisions is Traefik (Where? Is that what the "primary" server is for?).
+- Individual services are run by Kamal as Docker containers. I'm guessing that Kamal just runs everything itself through command line arguments to Docker. It can probably skip Docker Compose, although some of the Kamal configuration looks very similar to `docker-compose.yml` syntax.
+
+So Kamal is on top of the O/S, Traefik, and Docker. Still unknown: Who load balances? Is there a master Traefik in front of the O/S instances?
+
+## Random Notes
+
+fly.io seems to be an interesting option. https://fly.io/ruby-dispatch/flyio-heart-kamal/ claims it's even similar to Kamal.
+
+## Outstanding Questions
+
+Kamal 2 questions:
+
+* How to run Kamal logging in as a regular user and not `root`? Looks like you just install Docker by hand, which I did: https://kamal-deploy.org/docs/configuration/ssh/. Then set the SSH user in the config file.
+* What's a good way to test this? I want to be able to look like I'm coming to the same IP with different URLs, like I do now with Nginx figuring out where to route the request. But I want to do this while the real sites are still live and DNS is pointing where it should. I know how to make the requests from `curl`, but I'd like to do it from the browser. Did I figure out how to do that? Looks like maybe just host file, although maybe I can make a Chrome profile to use a different host file.
 
 ## Traefik
 
@@ -140,43 +173,3 @@ You need to run the different containers from `docker compose`. You can run `up`
 With everything in one `compose.yml` file, just run `docker compose up -d` to run everything in the `compose.yml` and daemonize it. If you add `restart: always` to each service in the `compose.yml`, the services will start when the Docker service starts, i.e. on boot of the server.
 
 Ideally, I think I'm going for a world where each app is its own `compose.yml`, but they're all on the same network. I'm pretty sure I can do that, but I don't know how.
-
-## Total Adventure Getting Dockerfile Right
-
-So I took the Rails `Dockerfile` and dropped it in the ACE website app.
-
-* The Dockerfile seems to be built for the latest way Rails deals with the front-end. So it doesn't leave `npm` and `yarn` in the image. It just uses them to build the assets and then finishes the image from an earlier layer. I had to explicitly copy the executables after they were built. [Edit.] I'm not sure what I meant by the preceding, because the build should build the assets and then we don't need `npm` or `yarn` anymore.
-* The `docker-compose.yml` (maybe this can just be `compose.yml` now?) for production is quite different from my development one. The secrets that are set in `.env` do _not_ get passed automatically to the containers. You have to have entries in the `environment` thingy that explicitly set the container's environment to `docker compose`'s environment.
-* This experience shows how I didn't really understand Docker and Compose when I built the development images. I would like to understand better when the container is re-created. I may be able to leave more of the gems and cached stuff in the container, rather than in the local file system. 
-
-## Getting it Going
-
-Eventually, I got the to point where `docker compose up -d` would start all the containers, and start the Rails server. Although I had kind of hand-initialized the database, so I should probably destroy the volume and see if it all comes up nicely now.
-
-On the Traefik VM, `curl -H ace.traefik.localhost localhost:3000` will get the Ace homepage.
-
-## Thoughts on Overall Architecture
-
-I was thinking that Kamal was, in a sense, behind Traefik. But it's more like:
-
-- Kamal provisions operating system instances, like we would have done with Chef or Puppet, although Kamal is much simpler.
-- One of the things Kamal provisions is Traefik (Where? Is that what the "primary" server is for?).
-- Individual services are run by Kamal as Docker containers. I'm guessing that Kamal just runs everything itself through command line arguments to Docker. It can probably skip Docker Compose, although some of the Kamal configuration looks very similar to `docker-compose.yml` syntax.
-
-So Kamal is on top of the O/S, Traefik, and Docker. Still unknown: Who load balances? Is there a master Traefik in front of the O/S instances?
-
-## Random Notes
-
-fly.io seems to be an interesting option. https://fly.io/ruby-dispatch/flyio-heart-kamal/ claims it's even similar to Kamal.
-
-## Outstanding Questions
-
-Kamal 2 questions:
-
-* How to run Kamal logging in as a regular user and not `root`? Looks like you just install Docker by hand, which I did: https://kamal-deploy.org/docs/configuration/ssh/. Then set the SSH user in the config file.
-
-Kamal 1 questions. Some are still valid:
-
-* What's a good way to test this? I want to be able to look like I'm coming to the same IP with different URLs, like I do now with Nginx figuring out where to route the request. But I want to do this while the real sites are still live and DNS is pointing where it should. I know how to make the requests from `curl`, but I'd like to do it from the browser. Did I figure out how to do that? Looks like maybe just host file, although maybe I can make a Chrome profile to use a different host file.
-* How to build Rails docker containers that run migrations and build assets?
-* Put Traefik in front of a bunch of containers in a VM, rather than services on separate machines?
