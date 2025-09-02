@@ -62,11 +62,15 @@ There's a command to test the registry set-up, and the registry set-up isn't as 
 
 It looks like accessories run on `roles`, and the `role`s are defined in the `servers` section. I haven't explored why you define an accessory on a `host` or `hosts`.
 
+## Secrets
+
 I spun my wheels a long time on secrets. In the end, I chose to use the `.env` approach. _If you use Kamal and `dotenv` correctly_, Kamal will take what's in your `.env` and arrange for it to be in a file in the host that can be used to pass the environment to the container. What no one tells you is that you have to prefix your commands with `dotenv`, like so:
 
 ```bash
 dotenv kamal deploy
 ```
+
+For poppies, we just kept `secrets` out of `git` and kept them there.
 
 ## Something
 
